@@ -26,3 +26,7 @@ dist-ssr
 # Private CV working copies (the site serves public/Victor-Adebayo-CV.pdf)
 /VICTOR AYOOLA*.pdf
 /VICTOR AYOOLA*.docx
+
+# Project notes used to write the portfolio entries (kept local)
+/frontend.md
+/backend.md
