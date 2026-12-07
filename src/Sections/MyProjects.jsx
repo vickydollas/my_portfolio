@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { motion as Motion } from "framer-motion";
 import { projects } from "../data";
+import TryItLive from "../Components/ChatDemo";
 
 function MyProjects() {
   const navigate = useNavigate();
@@ -47,6 +48,7 @@ function MyProjects() {
                 ))}
               </div>
 
+              {project.link ? (
               <div className='flex items-center gap-2 mt-auto pt-2'>
                 <span className='text-sm font-medium text-bg'>
                   View Project
@@ -63,7 +65,17 @@ function MyProjects() {
                 >
                   &rarr;
                 </a>
+                {project.demo && (
+                  <div className='ml-auto'>
+                    <TryItLive demo={project.demo} />
+                  </div>
+                )}
               </div>
+              ) : (
+                <span className='text-sm font-medium text-bg/60 mt-auto pt-2'>
+                  In progress · not hosted yet
+                </span>
+              )}
             </div>
           </Motion.div>
         ))}

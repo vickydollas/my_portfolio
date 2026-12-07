@@ -1,6 +1,7 @@
 import { motion as Motion } from "framer-motion";
 import FooterHead from "../Components/FooterHead";
 import { projects } from "../data";
+import TryItLive from "../Components/ChatDemo";
 
 function Projects() {
   return (
@@ -25,7 +26,7 @@ function ProjectsHero() {
         My Projects
       </h1>
       <p className='text-textColor-muted text-base md:text-lg max-w-xl leading-7'>
-        A curated collection of real-world projects from E-learning website, E-commerce to HR management dashboards to luxury cabins{" "}
+        A curated collection of real-world projects, from a full-stack school management system and an e-learning platform to e-commerce, HR management dashboards and luxury cabins{" "}
         <span className='font-semibold text-primary'>
           (not limited to that).{" "}
         </span>
@@ -75,6 +76,7 @@ function ProjectsCard() {
                 ))}
               </div>
 
+              {project.link ? (
               <div className='flex items-center gap-2 mt-auto pt-2'>
                 <span className='text-sm font-medium text-bg'>
                   View Project
@@ -91,7 +93,17 @@ function ProjectsCard() {
                 >
                   &rarr;
                 </a>
+                {project.demo && (
+                  <div className='ml-auto'>
+                    <TryItLive demo={project.demo} />
+                  </div>
+                )}
               </div>
+              ) : (
+                <span className='text-sm font-medium text-bg/60 mt-auto pt-2'>
+                  In progress · not hosted yet
+                </span>
+              )}
             </div>
           </Motion.div>
         ))}
