@@ -1,16 +1,67 @@
-# React + Vite
+# Vicky: Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of **Victor Adebayo (Vicky)**, frontend developer.
 
-Currently, two official plugins are available:
+**Live site:** https://vickyayoola-portfolio.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech stack
 
-## React Compiler
+- React 19 and Vite
+- Tailwind CSS v4 (theme colours in `src/index.css`)
+- React Router
+- Framer Motion (animations)
+- n8n chat widget for the live AI assistant demo, loaded from a CDN only when it is opened
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run it locally
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Then open http://localhost:5173.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Build the site into `dist/` |
+| `npm run preview` | Serve the built site locally |
+| `npm run lint` | Check the code with ESLint |
+
+## Project structure
+
+```
+src/
+  App.jsx            routes (Home, My Projects, Contact Me, 404)
+  AppLayout.jsx      header, footer and scroll-to-top for every page
+  data.js            the project list shown on Home and My Projects
+  Pages/             full pages
+  Sections/          sections of the home page
+  Components/        shared pieces (header, nav, logo, live chat demo)
+public/              images, icons and the link-preview image (og-image.jpg)
+vercel.json          sends every route to index.html so deep links work
+```
+
+## Adding a project
+
+Add an entry to the `projects` array in `src/data.js` and put its screenshot in `public/`
+(WebP, about 1200px wide, keeps the page fast).
+The first two projects in the list are the ones shown on the home page.
+
+| Field | Meaning |
+|---|---|
+| `image`, `alt` | Screenshot path in `public/` and its description |
+| `category` | Short title shown in orange |
+| `description`, `tag` | Card text and technology tags |
+| `link` | Live URL. Leave it `null` to show "In progress · not hosted yet" |
+| `latest` | Highlights the arrow button |
+| `demo` | Optional. An n8n chat webhook that adds a "Try it live" button |
+
+### Live chat demos
+
+A `demo` needs the n8n Chat Trigger's **Allowed Origins (CORS)** to include the site's domain,
+and `http://localhost:5173` for local testing.
+
+## Deployment
+
+Hosted on Vercel. Pushing to `main` deploys the live site.

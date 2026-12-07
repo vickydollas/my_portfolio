@@ -6,10 +6,6 @@ import { useEffect, useState } from "react";
 const socials = [
   { socialName: "tw", link: "https://x.com/don_codes_icp" },
   { socialName: "ln", link: "https://www.linkedin.com/in/victor-adebayo-ba4a372a0" },
-  {
-    socialName: "tk",
-    link: "#",
-  },
 ];
 
 function useTypewriter(text, speed = 50, delay = 0) {
@@ -17,15 +13,19 @@ function useTypewriter(text, speed = 50, delay = 0) {
 
   useEffect(() => {
     let i = 0;
+    let interval;
     const timeout = setTimeout(() => {
-      const interval = setInterval(() => {
+      interval = setInterval(() => {
         setDisplayed(text.slice(0, i + 1));
         i++;
         if (i === text.length) clearInterval(interval);
       }, speed);
-      return () => clearInterval(interval);
     }, delay);
-    return () => clearTimeout(timeout);
+    // Stop both timers if the page is left mid-animation.
+    return () => {
+      clearTimeout(timeout);
+      clearInterval(interval);
+    };
   }, [text, speed, delay]);
 
   return displayed;
@@ -36,7 +36,7 @@ function Hero() {
 
   const typed1 = useTypewriter("FRONTEND DEV.", 80);
   const typed2 = useTypewriter("🔥Crafting Fast, Clean", 80, 1400);
-  const typed3 = useTypewriter("BEAUTIFUL UI's.", 80, 3200);
+  const typed3 = useTypewriter("BEAUTIFUL UIs.", 80, 3200);
 
   return (
     <section className='pt-20 md:pt-32 px-5 md:px-25 bg-bg pb-20'>
@@ -49,6 +49,7 @@ function Hero() {
       >
         <img
           src='/victor-pass.jpg'
+          alt='Victor Adebayo (Vicky)'
           className='w-full h-full object-cover scale-125'
         />
       </Motion.div>
@@ -118,13 +119,21 @@ function Hero() {
           </span>
           <span className='font-semibold'>Let's Talk</span>
         </button>
-        <div className='flex items-center cursor-pointer'>
-          <button className='bg-primary p-2 rounded-[50%] h-10 w-10 flex items-center justify-center -mr-3 z-3'>
+        <a
+          href='/Victor-Adebayo-CV.pdf'
+          target='_blank'
+          rel='noopener noreferrer'
+          aria-label='View CV (PDF, opens in a new tab)'
+          className='group flex items-center cursor-pointer'
+        >
+          <span className='bg-primary p-2 rounded-[50%] h-10 w-10 flex items-center justify-center -mr-3 z-3 transition-transform group-hover:translate-x-1'>
             &rarr;
-          </button>
-          <div className='h-10 w-10 border border-textColor rounded-[50%] z-0'></div>
-          <span className='ml-3 text-textColor'>View CV</span>
-        </div>
+          </span>
+          <span className='h-10 w-10 border border-textColor rounded-[50%] z-0'></span>
+          <span className='ml-3 text-textColor group-hover:text-primary transition-colors'>
+            View CV
+          </span>
+        </a>
       </Motion.div>
     </section>
   );

@@ -6,7 +6,6 @@ import { AnimatePresence, motion as Motion } from "framer-motion";
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "My Projects", href: "/my-project" },
-  { name: "Blog", href: "/blog" },
   { name: "Contact Me", href: "/contact-me" },
 ];
 
@@ -19,7 +18,7 @@ function NavBar() {
 
   useEffect(
     function () {
-      function handleClickOutside() {
+      function handleClickOutside(event) {
         if (navRef.current && !navRef.current.contains(event.target)) {
           setIsOpen(false);
         }
@@ -44,7 +43,7 @@ function NavBar() {
           link.name === "Contact Me" ? (
             <li
               key={link.name}
-              className='bg-amber-600 px-4 py-2 rounded-[18px]'
+              className='bg-primary hover:bg-primary-dark transition-colors px-4 py-2 rounded-[18px]'
             >
               <NavLink
                 to={link.href}
@@ -87,7 +86,7 @@ function NavBar() {
                 link.name === "Contact Me" ? (
                   <li
                     key={link.name}
-                    className='bg-amber-600 rounded-[18px] px-4 py-2 text-center'
+                    className='bg-primary hover:bg-primary-dark transition-colors rounded-[18px] px-4 py-2 text-center'
                   >
                     <NavLink
                       to={link.href}

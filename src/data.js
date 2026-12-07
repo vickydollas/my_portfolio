@@ -4,7 +4,7 @@ const TEKADEMY_CHAT_URL =
 export const projects = [
   {
     uid: 10,
-    image: "/tekademy-ai-assistant.png",
+    image: "/tekademy-ai-assistant.webp",
     alt: "Tekademy AI assistant answering a question about courses",
     category: "TEKADEMY AI ASSISTANT (AI AUTOMATION)",
     description:
@@ -25,7 +25,7 @@ export const projects = [
   },
   {
     uid: 8,
-    image: "/veejay-school-frontend.png",
+    image: "/veejay-school-frontend.webp",
     alt: "VeeJay School admin app login page",
     category: "VEEJAY SCHOOL — ADMIN APP (FRONTEND)",
     description:
@@ -36,7 +36,7 @@ export const projects = [
   },
   {
     uid: 9,
-    image: "/veejay-school-backend.png",
+    image: "/veejay-school-backend.webp",
     alt: "VeeJay School REST API: live health check, passing tests and auth routes",
     category: "VEEJAY SCHOOL — REST API (BACKEND)",
     description:
@@ -47,7 +47,7 @@ export const projects = [
   },
   {
     uid: 1,
-    image: "/hr-management.jpg",
+    image: "/hr-management.webp",
     alt: "HR Management App dashboard",
     category: "HR MANAGEMENT APP",
     description:
@@ -59,7 +59,7 @@ export const projects = [
 
   {
     uid: 2,
-    image: "/tekademy-pic.png",
+    image: "/tekademy-pic.webp",
     alt: "TEKADEMY",
     category: "TEKADEMY",
     description:
@@ -70,7 +70,7 @@ export const projects = [
   },
   {
     uid: 3,
-    image: "/personalized-pic.png",
+    image: "/personalized-pic.webp",
     alt: "Personalized Development Plan dashboard with goal progress charts",
     category: "PERSONALIZED DEVELOPMENT APP",
     description:
@@ -81,7 +81,7 @@ export const projects = [
   },
   {
     uid: 4,
-    image: "/e-commerce-pic.png",
+    image: "/e-commerce-pic.webp",
     alt: "e-commerce",
     category: "E-COMMERCE WEBSITE",
     description:
@@ -92,7 +92,7 @@ export const projects = [
   },
   {
     uid: 5,
-    image: "/wild-oasis.png",
+    image: "/wild-oasis.webp",
     alt: "Cabins",
     category: "LUXURY CABIN HOME",
     description:
@@ -103,7 +103,7 @@ export const projects = [
   },
   {
     uid: 6,
-    image: "/studydesk-1.png",
+    image: "/studydesk-1.webp",
     alt: "StudyDesk Personal Semester Dashboard",
     category: "PRODUCTIVITY APP",
     description:
@@ -112,15 +112,4 @@ export const projects = [
     latest: false,
     link: "https://studydesk-rose.vercel.app/dashboard",
   },
-  // {
-  //   uid: 7,
-  //   image: "/pugzverse-1.png",
-  //   alt: "Pugsverse Memecoin Website",
-  //   category: "MEMECOIN LANDING PAGE",
-  //   description:
-  //     "Built a landing page for a memecoin project, designed to capture the fun, hype-driven energy of the crypto community while driving token awareness and community growth.",
-  //   tag: ["HTML", "CSS", "JavaScript"],
-  //   latest: false,
-  //   link: "https://pugzverse.netlify.app/",
-  // },
 ];

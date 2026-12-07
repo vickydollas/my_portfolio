@@ -18,7 +18,7 @@ function FooterHead() {
         T
         <img
           src='/victor-pass.jpg'
-          alt="Judexify's image"
+          alt='Victor Adebayo (Vicky)'
           className='inline-block w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-full object-cover align-middle mx-1'
         />
         GETHER

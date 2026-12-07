@@ -2,7 +2,6 @@ import { motion as Motion } from "framer-motion";
 import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
-import FooterHead from "../Components/FooterHead";
 
 const contacts = [
   {
@@ -69,7 +68,7 @@ function ContactHero() {
         Contact Me
       </h1>
       <p className='text-textColor-muted text-base md:text-lg max-w-xl leading-7'>
-        Pick a platform you're comfortable with and say hi ,{" "}
+        Pick a platform you&apos;re comfortable with and say hi.{" "}
         <span className='font-semibold text-primary'>
           I'm currently open to new projects.
         </span>

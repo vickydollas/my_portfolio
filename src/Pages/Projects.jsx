@@ -54,6 +54,8 @@ function ProjectsCard() {
               <img
                 src={project.image}
                 alt={project.alt}
+                loading='lazy'
+                decoding='async'
                 className='w-full h-full object-cover'
               />
             </div>

@@ -1,7 +1,7 @@
 import { FaReact } from "react-icons/fa";
 import { MdDesignServices } from "react-icons/md";
-import { SiSolana, SiSupabase } from "react-icons/si";
-import { TbDatabase, TbLayersIntersect } from "react-icons/tb";
+import { SiClaude, SiFlask, SiSolana, SiSupabase } from "react-icons/si";
+import { TbLayersIntersect } from "react-icons/tb";
 import { motion as Motion } from "framer-motion";
 
 const skills = [
@@ -9,7 +9,7 @@ const skills = [
     id: 1,
     title: "Frontend Development",
     description:
-      "Next.Js, React, Vite,TypeScript, JavaScript (ES6+), Tailwind, CSS Modules,HTML5, CSS3,",
+      "Next.js, React, Vite, TypeScript, JavaScript (ES6+), Tailwind CSS, CSS Modules, HTML5, CSS3",
     featured: true,
     icon: <FaReact />,
   },
@@ -20,14 +20,6 @@ const skills = [
       "Translating designs into pixel-perfect, responsive interfaces with attention to detail",
     featured: false,
     icon: <MdDesignServices />,
-  },
-  {
-    id: 3,
-    title: "CMS Integration",
-    description:
-      "Sanity CMS — schema design, GROQ queries, content pipelines for real client projects",
-    featured: false,
-    icon: <TbDatabase />,
   },
   {
     id: 4,
@@ -44,6 +36,22 @@ const skills = [
       "Supabase — auth, real-time data, row-level security, REST integration",
     featured: false,
     icon: <SiSupabase />,
+  },
+  {
+    id: 7,
+    title: "Backend & APIs",
+    description:
+      "Python, Flask, PostgreSQL — REST APIs with JWT auth, role-based access control and automated tests",
+    featured: false,
+    icon: <SiFlask />,
+  },
+  {
+    id: 8,
+    title: "AI & Automation",
+    description:
+      "n8n and Claude — AI assistants and automated workflows connected to real data",
+    featured: false,
+    icon: <SiClaude />,
   },
   {
     id: 6,
@@ -68,7 +76,7 @@ function Skills() {
   return (
     <section className="pt-5 md:pt-32 px-5 md:px-25 bg-textColor pb-20">
       <h2 className="font-semibold text-2xl text-center leading-12.5 underline underline-offset-4 mb-10">
-        I SPECIALIZE IN A RANGE OF SKILLS, THAT YOU NEED FOR YOUR SERVICES.
+        I SPECIALIZE IN THE RANGE OF SKILLS YOUR PROJECT NEEDS.
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-6 ">
         {skills.map((skill, index) => (
